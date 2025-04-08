@@ -1,30 +1,98 @@
-# Руководство по использованию
+# Использование библиотеки `NewsLetterSubscriptionLibrary`
 
-Проект предоставляет интерфейс командной строки для работы с вычислениями процентов.
+Библиотека `NewsLetterSubscriptionLibrary` предназначена для управления подписками на рассылку. Она предоставляет функциональность добавления, обновления, деактивации и поиска подписчиков по различным критериям.
 
-(не забудьте подключить данную библиотеку в проекте, прописав:
-using procents_operations)
+## Подключение библиотеки
 
-## Методы для работы с процентами:
+Добавьте ссылку на сборку `NewsLetterSubscriptionLibrary.dll` в ваш проект:
 
-В проекте реализованы два метода для работы с процентами.
+```csharp
+using NewsLetterSubscriptionLibrary;
+```
 
-1. **PercentageOfTheNumber**: Находит процент от числа.
-   - **Сигнатура метода**: `public static double PercentageOfTheNumber(double number, double percent)`
-   - **Пример использования**:
-     ```csharp
-     double result = Class1.PercentageOfTheNumber(500, 20);
-     Console.WriteLine($"20% от 500 = {result}");
-     ```
-     Это вернет: `100`.
+## Основные типы
 
-2. **FindTheOriginalNumber**: Находит исходное число, если известно число и его процент.
-   - **Сигнатура метода**: `public static double FindTheOriginalNumber(double number, double percent)`
-   - **Пример использования**:
-     ```csharp
-     double original = Class1.FindTheOriginalNumber(100, 20);
-     Console.WriteLine($"Если 20% от числа = 100, то исходное число = {original}");
-     ```
-     Это вернет: `500`.
+### Subscriber
 
-Эти методы могут быть полезны, если вам нужно быстро вычислить процент от числа или найти исходное число по известному проценту.
+Структура, описывающая подписчика:
+
+```csharp
+public struct Subscriber
+{
+    public int Id { get; set; }
+    public string Email { get; set; }
+    public bool IsActive { get; set; }
+    public DateTime SubscriptionDate { get; set; }
+    public string Preferences { get; set; }
+}
+```
+
+### SubscriptionManager
+
+Класс, реализующий логику управления подписками.
+
+## Примеры использования
+
+### Создание менеджера подписок
+
+```csharp
+SubscriptionManager manager = new SubscriptionManager();
+```
+
+### Добавление подписчика
+
+```csharp
+manager.Subscribe("user@example.com", "Tech,News");
+```
+
+### Обновление данных подписчика
+
+```csharp
+manager.UpdateSubscription(1, "newmail@example.com", "Science");
+```
+
+### Отписка пользователя
+
+```csharp
+manager.Unsubscribe(1);
+```
+
+### Получение подписчика по ID
+
+```csharp
+Subscriber? sub = manager.GetSubscriptionById(1);
+if (sub.HasValue)
+{
+    Console.WriteLine(sub.Value.Email);
+}
+```
+
+### Получение всех подписчиков
+
+```csharp
+List<Subscriber> all = manager.GetAllSubscribers();
+```
+
+### Фильтрация подписчиков по статусу
+
+```csharp
+List<Subscriber> activeSubscribers = manager.GetSubscribersByStatus(true);
+```
+
+### Поиск по дате подписки
+
+```csharp
+List<Subscriber> byDate = manager.GetSubscribersByDate(DateTime.Today);
+```
+
+### Поиск по предпочтениям
+
+```csharp
+List<Subscriber> withPreference = manager.GetSubscribersByPreferences("Tech");
+```
+
+### Количество всех подписчиков
+
+```csharp
+int count = manager.GetSubscriberCount();
+```
