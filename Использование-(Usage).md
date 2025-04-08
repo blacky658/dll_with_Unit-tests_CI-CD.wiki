@@ -1,98 +1,104 @@
-# Использование библиотеки `NewsLetterSubscriptionLibrary`
+# Использование библиотеки `procents_operations`
 
-Библиотека `NewsLetterSubscriptionLibrary` предназначена для управления подписками на рассылку. Она предоставляет функциональность добавления, обновления, деактивации и поиска подписчиков по различным критериям.
+Библиотека `procents_operations` предоставляет базовые методы для работы с процентами. Она может быть полезна для вычислений в финансовых или математических задачах.
 
 ## Подключение библиотеки
 
-Добавьте ссылку на сборку `NewsLetterSubscriptionLibrary.dll` в ваш проект:
+Добавьте ссылку на сборку `procents_operations.dll` в ваш проект:
 
 ```csharp
-using NewsLetterSubscriptionLibrary;
+using procents_operations;# Использование библиотеки `procents_operations`
+
+Библиотека `procents_operations` предоставляет базовые методы для работы с процентами. Она может быть полезна для вычислений в финансовых или математических задачах.
+
+## Подключение библиотеки
+
+Добавьте ссылку на сборку `procents_operations.dll` в ваш проект:
+
+```csharp
+using procents_operations;
 ```
 
-## Основные типы
+## Основной класс
 
-### Subscriber
+### Class1
 
-Структура, описывающая подписчика:
+Класс содержит два статических метода для работы с процентами:
 
 ```csharp
-public struct Subscriber
+public class Class1
 {
-    public int Id { get; set; }
-    public string Email { get; set; }
-    public bool IsActive { get; set; }
-    public DateTime SubscriptionDate { get; set; }
-    public string Preferences { get; set; }
+    public static double PercentageOfTheNumber(double number, double percent)
+    {
+        return number * (percent / 100);
+    }
+
+    public static double FindTheOriginalNumber(double number, double percent)
+    {
+        return (number / (percent / 100));
+    }
 }
 ```
-
-### SubscriptionManager
-
-Класс, реализующий логику управления подписками.
 
 ## Примеры использования
 
-### Создание менеджера подписок
+### Получение процента от числа
 
 ```csharp
-SubscriptionManager manager = new SubscriptionManager();
+double result = Class1.PercentageOfTheNumber(200, 15);
+// result = 30
 ```
 
-### Добавление подписчика
+### Нахождение исходного числа по проценту
 
 ```csharp
-manager.Subscribe("user@example.com", "Tech,News");
+double original = Class1.FindTheOriginalNumber(30, 15);
+// original = 200
 ```
 
-### Обновление данных подписчика
+---
 
-```csharp
-manager.UpdateSubscription(1, "newmail@example.com", "Science");
+Методы являются статическими, поэтому их можно вызывать напрямую без создания экземпляра класса.
+
 ```
 
-### Отписка пользователя
+## Основной класс
+
+### Class1
+
+Класс содержит два статических метода для работы с процентами:
 
 ```csharp
-manager.Unsubscribe(1);
-```
-
-### Получение подписчика по ID
-
-```csharp
-Subscriber? sub = manager.GetSubscriptionById(1);
-if (sub.HasValue)
+public class Class1
 {
-    Console.WriteLine(sub.Value.Email);
+    public static double PercentageOfTheNumber(double number, double percent)
+    {
+        return number * (percent / 100);
+    }
+
+    public static double FindTheOriginalNumber(double number, double percent)
+    {
+        return (number / (percent / 100));
+    }
 }
 ```
 
-### Получение всех подписчиков
+## Примеры использования
+
+### Получение процента от числа
 
 ```csharp
-List<Subscriber> all = manager.GetAllSubscribers();
+double result = Class1.PercentageOfTheNumber(200, 15);
+// result = 30
 ```
 
-### Фильтрация подписчиков по статусу
+### Нахождение исходного числа по проценту
 
 ```csharp
-List<Subscriber> activeSubscribers = manager.GetSubscribersByStatus(true);
+double original = Class1.FindTheOriginalNumber(30, 15);
+// original = 200
 ```
 
-### Поиск по дате подписки
+---
 
-```csharp
-List<Subscriber> byDate = manager.GetSubscribersByDate(DateTime.Today);
-```
-
-### Поиск по предпочтениям
-
-```csharp
-List<Subscriber> withPreference = manager.GetSubscribersByPreferences("Tech");
-```
-
-### Количество всех подписчиков
-
-```csharp
-int count = manager.GetSubscriberCount();
-```
+Методы являются статическими, поэтому их можно вызывать напрямую без создания экземпляра класса.
